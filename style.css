@@ -1,0 +1,1022 @@
+/* ============================================================
+   FORGEUI AMBIANCE — Design System v1.0
+   A modern glassmorphism theme with ambient gradients,
+   frosted glass, glowing scrollbars, and smooth animations.
+   ============================================================ */
+
+/* ──────────────────────────────────────────────────────────
+   GOOGLE FONTS
+   ────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ──────────────────────────────────────────────────────────
+   DESIGN TOKENS
+   ────────────────────────────────────────────────────────── */
+:root {
+  /* ── Core palette ── */
+  --amb-bg-base:        #07070f;
+  --amb-bg-surface:     #0d0d1a;
+  --amb-bg-elevated:    #13132a;
+
+  /* ── Glass surfaces ── */
+  --amb-glass-0:        rgba(255, 255, 255, 0.02);
+  --amb-glass-1:        rgba(255, 255, 255, 0.04);
+  --amb-glass-2:        rgba(255, 255, 255, 0.07);
+  --amb-glass-3:        rgba(255, 255, 255, 0.11);
+  --amb-glass-hover:    rgba(255, 255, 255, 0.14);
+  --amb-glass-active:   rgba(255, 255, 255, 0.18);
+
+  /* ── Accent spectrum ── */
+  --amb-violet:         #7c3aed;
+  --amb-violet-light:   #a78bfa;
+  --amb-violet-pale:    #ddd6fe;
+  --amb-sky:            #38bdf8;
+  --amb-sky-light:      #7dd3fc;
+  --amb-pink:           #f0abfc;
+  --amb-emerald:        #34d399;
+
+  /* ── Semantic ── */
+  --amb-accent:         var(--amb-violet);
+  --amb-accent-light:   var(--amb-violet-light);
+  --amb-accent-glow:    rgba(124, 58, 237, 0.30);
+  --amb-accent-glow-lg: rgba(124, 58, 237, 0.50);
+  --amb-secondary:      var(--amb-sky);
+  --amb-secondary-glow: rgba(56, 189, 248, 0.22);
+  --amb-danger:         #ef4444;
+  --amb-danger-glow:    rgba(239, 68, 68, 0.28);
+  --amb-success:        var(--amb-emerald);
+  --amb-success-glow:   rgba(52, 211, 153, 0.28);
+
+  /* ── Text ── */
+  --amb-text-primary:   #f1f5f9;
+  --amb-text-secondary: #94a3b8;
+  --amb-text-muted:     #4a5568;
+  --amb-text-accent:    var(--amb-violet-light);
+
+  /* ── Borders ── */
+  --amb-border-faint:   rgba(255, 255, 255, 0.04);
+  --amb-border-subtle:  rgba(255, 255, 255, 0.08);
+  --amb-border-default: rgba(255, 255, 255, 0.12);
+  --amb-border-strong:  rgba(255, 255, 255, 0.20);
+  --amb-border-accent:  rgba(124, 58, 237, 0.45);
+  --amb-border-focus:   rgba(124, 58, 237, 0.70);
+
+  /* ── Shadows ── */
+  --amb-shadow-xs:  0 1px 4px rgba(0, 0, 0, 0.25);
+  --amb-shadow-sm:  0 2px 10px rgba(0, 0, 0, 0.35);
+  --amb-shadow-md:  0 4px 24px rgba(0, 0, 0, 0.45);
+  --amb-shadow-lg:  0 8px 48px rgba(0, 0, 0, 0.55);
+  --amb-shadow-xl:  0 16px 64px rgba(0, 0, 0, 0.65);
+  --amb-glow-sm:    0 0 12px var(--amb-accent-glow);
+  --amb-glow-md:    0 0 24px var(--amb-accent-glow);
+  --amb-glow-lg:    0 0 48px var(--amb-accent-glow-lg);
+
+  /* ── Blur ── */
+  --amb-blur-xs:  blur(4px);
+  --amb-blur-sm:  blur(8px) saturate(140%);
+  --amb-blur-md:  blur(14px) saturate(180%);
+  --amb-blur-lg:  blur(24px) saturate(220%);
+
+  /* ── Border radius ── */
+  --amb-r-xs:   4px;
+  --amb-r-sm:   8px;
+  --amb-r-md:   12px;
+  --amb-r-lg:   16px;
+  --amb-r-xl:   20px;
+  --amb-r-2xl:  28px;
+  --amb-r-pill: 9999px;
+
+  /* ── Spacing scale ── */
+  --amb-s1: 4px;
+  --amb-s2: 8px;
+  --amb-s3: 12px;
+  --amb-s4: 16px;
+  --amb-s5: 20px;
+  --amb-s6: 24px;
+  --amb-s8: 32px;
+
+  /* ── Typography ── */
+  --amb-font:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --amb-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+
+  /* ── Transitions ── */
+  --amb-t-instant: 0.08s ease;
+  --amb-t-fast:    0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --amb-t-normal:  0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --amb-t-slow:    0.40s cubic-bezier(0.4, 0, 0.2, 1);
+  --amb-t-spring:  0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Generate button ── */
+  --amb-gen-grad: linear-gradient(135deg, #7c3aed 0%, #a855f7 45%, #38bdf8 100%);
+  --amb-gen-glow: 0 0 32px rgba(124, 58, 237, 0.55), 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* ──────────────────────────────────────────────────────────
+   BASE RESET
+   ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--amb-font) !important;
+  background: var(--amb-bg-base) !important;
+  color: var(--amb-text-primary) !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+/* Layered ambient gradient background */
+body::before {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(124, 58, 237, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(56, 189, 248, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 50% 105%, rgba(167, 139, 250, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 95% 5%, rgba(240, 171, 252, 0.04) 0%, transparent 60%),
+    var(--amb-bg-base) !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   GRADIO CONTAINER
+   ────────────────────────────────────────────────────────── */
+.gradio-container,
+.gradio-container-3,
+[class*="gradio-container"] {
+  max-width: 100% !important;
+  padding: var(--amb-s4) !important;
+  background: transparent !important;
+  animation: amb-fade-up 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   TYPOGRAPHY
+   ────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--amb-font) !important;
+  color: var(--amb-text-primary) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.3 !important;
+}
+
+p, li {
+  line-height: 1.7 !important;
+}
+
+code, pre, kbd {
+  font-family: var(--amb-font-mono) !important;
+  font-size: 0.875em !important;
+}
+
+.prose, .markdown {
+  color: var(--amb-text-secondary) !important;
+}
+
+.prose h1, .prose h2, .prose h3,
+.markdown h1, .markdown h2, .markdown h3 {
+  color: var(--amb-text-primary) !important;
+  border-bottom: 1px solid var(--amb-border-subtle) !important;
+  padding-bottom: var(--amb-s2) !important;
+  margin-bottom: var(--amb-s4) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   MAIN TABS (top-level)
+   ────────────────────────────────────────────────────────── */
+.tabs,
+.tab-nav,
+nav.tab-nav {
+  background: rgba(13, 13, 26, 0.75) !important;
+  backdrop-filter: var(--amb-blur-sm) !important;
+  border-bottom: 1px solid var(--amb-border-subtle) !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 2px !important;
+  padding: var(--amb-s2) var(--amb-s3) 0 !important;
+  scrollbar-width: none !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+}
+
+.tab-nav::-webkit-scrollbar { display: none !important; }
+
+.tab-nav button,
+.tabs > .tab-nav button {
+  font-family: var(--amb-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  color: var(--amb-text-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  border-radius: var(--amb-r-sm) var(--amb-r-sm) 0 0 !important;
+  padding: var(--amb-s3) var(--amb-s5) !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  transition: color var(--amb-t-fast), background var(--amb-t-fast), border-color var(--amb-t-fast) !important;
+}
+
+.tab-nav button:hover {
+  color: var(--amb-text-secondary) !important;
+  background: var(--amb-glass-2) !important;
+}
+
+.tab-nav button.selected,
+.tab-nav button[aria-selected="true"] {
+  color: var(--amb-violet-light) !important;
+  background: var(--amb-glass-2) !important;
+  border-color: var(--amb-border-subtle) !important;
+  box-shadow: 0 -2px 0 var(--amb-violet) inset !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   BLOCKS / PANELS / CARDS
+   ────────────────────────────────────────────────────────── */
+.block,
+.gr-block,
+.panel,
+.gr-panel,
+[class*="wrap"],
+.form,
+.container-lg {
+  background: var(--amb-glass-1) !important;
+  backdrop-filter: var(--amb-blur-md) !important;
+  border: 1px solid var(--amb-border-subtle) !important;
+  border-radius: var(--amb-r-lg) !important;
+  box-shadow: var(--amb-shadow-sm) !important;
+  transition:
+    border-color var(--amb-t-normal),
+    box-shadow var(--amb-t-normal) !important;
+}
+
+.block:hover {
+  border-color: var(--amb-border-default) !important;
+  box-shadow: var(--amb-shadow-md) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   BUTTONS — BASE
+   ────────────────────────────────────────────────────────── */
+button,
+.gr-button,
+[class*="btn-"] {
+  font-family: var(--amb-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  border-radius: var(--amb-r-md) !important;
+  cursor: pointer !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: all var(--amb-t-normal) !important;
+}
+
+/* Button ripple element (added by JS) */
+button .amb-ripple {
+  position: absolute !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  transform: scale(0) !important;
+  animation: amb-ripple 0.55s linear !important;
+  pointer-events: none !important;
+}
+
+/* ── Secondary (default) buttons ── */
+button.secondary,
+.secondary-btn,
+button[variant="secondary"] {
+  background: var(--amb-glass-2) !important;
+  border: 1px solid var(--amb-border-default) !important;
+  color: var(--amb-text-secondary) !important;
+  padding: var(--amb-s2) var(--amb-s4) !important;
+}
+
+button.secondary:hover {
+  background: var(--amb-glass-hover) !important;
+  border-color: var(--amb-border-strong) !important;
+  color: var(--amb-text-primary) !important;
+  box-shadow: var(--amb-shadow-xs) !important;
+  transform: translateY(-1px) !important;
+}
+
+button.secondary:active {
+  transform: translateY(0) !important;
+  background: var(--amb-glass-active) !important;
+}
+
+/* ── Primary buttons ── */
+button.primary,
+.primary-btn,
+button[variant="primary"] {
+  background: linear-gradient(135deg, var(--amb-violet), var(--amb-violet-light)) !important;
+  border: 1px solid rgba(167, 139, 250, 0.45) !important;
+  color: #fff !important;
+  padding: var(--amb-s2) var(--amb-s5) !important;
+  box-shadow: 0 2px 14px var(--amb-accent-glow) !important;
+}
+
+button.primary:hover {
+  background: linear-gradient(135deg, #8b47f5, #bba3fd) !important;
+  box-shadow: var(--amb-glow-md), var(--amb-shadow-md) !important;
+  transform: translateY(-1px) !important;
+}
+
+button.primary:active {
+  transform: translateY(0) !important;
+  box-shadow: var(--amb-glow-sm) !important;
+}
+
+/* ── Generate buttons — hero gradient ── */
+#txt2img_generate,
+#img2img_generate,
+button[id$="_generate"] {
+  background: var(--amb-gen-grad) !important;
+  background-size: 200% 200% !important;
+  border: 1px solid rgba(167, 139, 250, 0.40) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  padding: 14px 32px !important;
+  border-radius: var(--amb-r-lg) !important;
+  min-height: 54px !important;
+  box-shadow: var(--amb-gen-glow) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35) !important;
+  animation: amb-gradient-shift 6s ease infinite !important;
+  transition: box-shadow var(--amb-t-normal), transform var(--amb-t-spring), filter var(--amb-t-fast) !important;
+}
+
+#txt2img_generate:hover,
+#img2img_generate:hover,
+button[id$="_generate"]:hover {
+  box-shadow: 0 0 48px rgba(124, 58, 237, 0.65), 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+  transform: translateY(-2px) scale(1.01) !important;
+  filter: brightness(1.08) !important;
+}
+
+#txt2img_generate:active,
+#img2img_generate:active {
+  transform: translateY(0) scale(0.99) !important;
+  box-shadow: var(--amb-glow-sm), var(--amb-shadow-sm) !important;
+}
+
+/* ── Interrupt / stop buttons ── */
+#txt2img_interrupt,
+#img2img_interrupt,
+button[id$="_interrupt"] {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.30) !important;
+  color: #fca5a5 !important;
+}
+
+button[id$="_interrupt"]:hover {
+  background: rgba(239, 68, 68, 0.22) !important;
+  box-shadow: 0 0 20px var(--amb-danger-glow) !important;
+}
+
+/* ── Skip / other action buttons ── */
+#txt2img_skip,
+#img2img_skip,
+button[id$="_skip"] {
+  background: rgba(51, 65, 85, 0.50) !important;
+  border: 1px solid var(--amb-border-subtle) !important;
+  color: var(--amb-text-secondary) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   TEXT INPUTS & TEXTAREAS
+   ────────────────────────────────────────────────────────── */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+textarea,
+select {
+  font-family: var(--amb-font) !important;
+  font-size: 14px !important;
+  background: var(--amb-glass-2) !important;
+  backdrop-filter: var(--amb-blur-xs) !important;
+  border: 1px solid var(--amb-border-default) !important;
+  border-radius: var(--amb-r-md) !important;
+  color: var(--amb-text-primary) !important;
+  padding: var(--amb-s3) var(--amb-s4) !important;
+  outline: none !important;
+  transition:
+    border-color var(--amb-t-fast),
+    box-shadow var(--amb-t-fast),
+    background var(--amb-t-fast) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--amb-border-focus) !important;
+  box-shadow:
+    0 0 0 3px rgba(124, 58, 237, 0.14),
+    0 0 16px rgba(124, 58, 237, 0.10) !important;
+  background: var(--amb-glass-3) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--amb-text-muted) !important;
+  font-style: italic !important;
+}
+
+/* ── Prompt textareas — special treatment ── */
+#txt2img_prompt textarea,
+#txt2img_neg_prompt textarea,
+#img2img_prompt textarea,
+#img2img_neg_prompt textarea,
+textarea[id*="prompt"],
+textarea[data-testid*="prompt"] {
+  min-height: 96px !important;
+  line-height: 1.65 !important;
+  resize: vertical !important;
+  background: rgba(10, 10, 22, 0.65) !important;
+  backdrop-filter: var(--amb-blur-md) !important;
+  border: 1px solid var(--amb-border-default) !important;
+  font-size: 14px !important;
+}
+
+#txt2img_neg_prompt textarea,
+#img2img_neg_prompt textarea {
+  border-color: rgba(239, 68, 68, 0.20) !important;
+}
+
+#txt2img_neg_prompt textarea:focus,
+#img2img_neg_prompt textarea:focus {
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.10) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   RANGE SLIDERS
+   ────────────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 4px !important;
+  border-radius: var(--amb-r-pill) !important;
+  background: var(--amb-glass-3) !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--amb-glass-3) !important;
+  height: 4px !important;
+  border-radius: var(--amb-r-pill) !important;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: var(--amb-violet-light) !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 0 10px var(--amb-accent-glow), var(--amb-shadow-xs) !important;
+  cursor: pointer !important;
+  transition: box-shadow var(--amb-t-fast), width var(--amb-t-fast), height var(--amb-t-fast) !important;
+  margin-top: -6px !important;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  width: 20px !important;
+  height: 20px !important;
+  box-shadow: 0 0 18px var(--amb-accent-glow-lg), var(--amb-shadow-sm) !important;
+  margin-top: -8px !important;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: var(--amb-violet-light) !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 0 10px var(--amb-accent-glow) !important;
+  cursor: pointer !important;
+}
+
+input[type="range"]::-moz-range-track {
+  background: var(--amb-glass-3) !important;
+  height: 4px !important;
+  border-radius: var(--amb-r-pill) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   CHECKBOXES
+   ────────────────────────────────────────────────────────── */
+input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  background: var(--amb-glass-2) !important;
+  border: 1.5px solid var(--amb-border-default) !important;
+  border-radius: var(--amb-r-xs) !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: all var(--amb-t-fast) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+input[type="checkbox"]:checked {
+  background: var(--amb-violet) !important;
+  border-color: var(--amb-violet-light) !important;
+  box-shadow: 0 0 10px var(--amb-accent-glow) !important;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '' !important;
+  width: 5px !important;
+  height: 9px !important;
+  border: 2px solid #fff !important;
+  border-top: none !important;
+  border-left: none !important;
+  transform: rotate(45deg) translateY(-1px) !important;
+  display: block !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   RADIO BUTTONS
+   ────────────────────────────────────────────────────────── */
+input[type="radio"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  background: var(--amb-glass-2) !important;
+  border: 1.5px solid var(--amb-border-default) !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  transition: all var(--amb-t-fast) !important;
+}
+
+input[type="radio"]:checked {
+  border-color: var(--amb-violet-light) !important;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.22) inset, 0 0 8px var(--amb-accent-glow) !important;
+  background: var(--amb-violet) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   LABELS
+   ────────────────────────────────────────────────────────── */
+label,
+.label-wrap span,
+.gr-form > label {
+  font-family: var(--amb-font) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: var(--amb-text-muted) !important;
+  margin-bottom: var(--amb-s1) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   ACCORDIONS
+   ────────────────────────────────────────────────────────── */
+details,
+.accordion,
+.gr-accordion {
+  background: var(--amb-glass-0) !important;
+  border: 1px solid var(--amb-border-subtle) !important;
+  border-radius: var(--amb-r-lg) !important;
+  overflow: hidden !important;
+  margin-bottom: var(--amb-s3) !important;
+  transition: border-color var(--amb-t-normal), box-shadow var(--amb-t-normal) !important;
+}
+
+details:hover,
+.accordion:hover {
+  border-color: var(--amb-border-default) !important;
+  box-shadow: var(--amb-shadow-sm) !important;
+}
+
+details[open],
+.accordion.open {
+  border-color: var(--amb-border-accent) !important;
+  box-shadow: var(--amb-glow-sm) !important;
+}
+
+details summary,
+.accordion-header {
+  font-family: var(--amb-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  color: var(--amb-text-secondary) !important;
+  padding: var(--amb-s4) var(--amb-s5) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--amb-s2) !important;
+  transition: color var(--amb-t-fast), background var(--amb-t-fast) !important;
+}
+
+details summary:hover {
+  color: var(--amb-text-primary) !important;
+  background: var(--amb-glass-1) !important;
+}
+
+details[open] > summary {
+  color: var(--amb-text-accent) !important;
+  border-bottom: 1px solid var(--amb-border-subtle) !important;
+}
+
+details summary::-webkit-details-marker { display: none !important; }
+details summary::marker { display: none !important; }
+
+/* Chevron arrow via pseudo element */
+details summary::after {
+  content: '›' !important;
+  margin-left: auto !important;
+  font-size: 18px !important;
+  color: var(--amb-text-muted) !important;
+  transition: transform var(--amb-t-fast) !important;
+  line-height: 1 !important;
+}
+
+details[open] summary::after {
+  transform: rotate(90deg) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   SELECT / DROPDOWN
+   ────────────────────────────────────────────────────────── */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  padding-right: 36px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+select option {
+  background: #13132a !important;
+  color: var(--amb-text-primary) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   CUSTOM SCROLLBARS — glowing
+   ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px !important;
+  height: 5px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-radius: var(--amb-r-pill) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.38) !important;
+  border-radius: var(--amb-r-pill) !important;
+  box-shadow: 0 0 6px rgba(124, 58, 237, 0.30) !important;
+  transition: background var(--amb-t-fast) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.65) !important;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.50) !important;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(124, 58, 237, 0.38) transparent !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   IMAGES & GALLERY
+   ────────────────────────────────────────────────────────── */
+.output-image img,
+.image-container img,
+.gr-image img,
+canvas {
+  border-radius: var(--amb-r-lg) !important;
+}
+
+.gallery,
+.gr-gallery {
+  gap: var(--amb-s3) !important;
+}
+
+.gallery-item,
+.gr-gallery-item,
+[class*="gallery-item"] {
+  border-radius: var(--amb-r-md) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--amb-border-subtle) !important;
+  transition: all var(--amb-t-normal) !important;
+  cursor: pointer !important;
+}
+
+.gallery-item:hover {
+  border-color: var(--amb-border-accent) !important;
+  box-shadow: var(--amb-glow-md) !important;
+  transform: scale(1.02) translateY(-2px) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   PROGRESS BAR
+   ────────────────────────────────────────────────────────── */
+.progress,
+[class*="progress-level"],
+.progress-bar {
+  background: var(--amb-glass-2) !important;
+  border-radius: var(--amb-r-pill) !important;
+  overflow: hidden !important;
+  height: 5px !important;
+}
+
+.progress-bar-fill,
+[class*="progress-bar"],
+.eta-bar,
+.generation-progress-bar {
+  background: var(--amb-gen-grad) !important;
+  background-size: 200% 200% !important;
+  border-radius: var(--amb-r-pill) !important;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.55) !important;
+  animation: amb-gradient-shift 3s ease infinite, amb-glow-pulse 2s ease infinite !important;
+  transition: width 0.25s ease !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   STATUS / HTML INFO
+   ────────────────────────────────────────────────────────── */
+#html_info,
+#html_log,
+[id*="html_info"],
+[id*="html_log"] {
+  background: var(--amb-glass-1) !important;
+  border: 1px solid var(--amb-border-subtle) !important;
+  border-radius: var(--amb-r-md) !important;
+  padding: var(--amb-s3) var(--amb-s4) !important;
+  color: var(--amb-text-muted) !important;
+  font-family: var(--amb-font-mono) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   NOTIFICATIONS / TOASTS
+   ────────────────────────────────────────────────────────── */
+.toast-wrap,
+.toast,
+[class*="toast"],
+.notification {
+  background: rgba(13, 13, 26, 0.90) !important;
+  backdrop-filter: var(--amb-blur-md) !important;
+  border: 1px solid var(--amb-border-default) !important;
+  border-radius: var(--amb-r-lg) !important;
+  box-shadow: var(--amb-shadow-lg) !important;
+  color: var(--amb-text-primary) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   POPOVER / TOOLTIP
+   ────────────────────────────────────────────────────────── */
+[role="tooltip"],
+.tooltip {
+  background: rgba(10, 10, 20, 0.95) !important;
+  backdrop-filter: var(--amb-blur-sm) !important;
+  border: 1px solid var(--amb-border-default) !important;
+  border-radius: var(--amb-r-sm) !important;
+  color: var(--amb-text-secondary) !important;
+  font-size: 12px !important;
+  padding: var(--amb-s2) var(--amb-s3) !important;
+  box-shadow: var(--amb-shadow-lg) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   LAYOUT — rows & columns
+   ────────────────────────────────────────────────────────── */
+.gr-row,
+.row {
+  gap: var(--amb-s3) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   FOOTER
+   ────────────────────────────────────────────────────────── */
+footer,
+#footer {
+  color: var(--amb-text-muted) !important;
+  font-size: 11px !important;
+  border-top: 1px solid var(--amb-border-subtle) !important;
+  padding-top: var(--amb-s4) !important;
+  margin-top: var(--amb-s8) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   SHIMMER LOADING STATE
+   ────────────────────────────────────────────────────────── */
+.generating,
+.amb-loading {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.generating::after,
+.amb-loading::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.07) 50%,
+    transparent 100%
+  ) !important;
+  animation: amb-shimmer 1.8s ease-in-out infinite !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   AMBIENT ORBS (injected by JS)
+   ────────────────────────────────────────────────────────── */
+.amb-orb {
+  position: fixed !important;
+  border-radius: 50% !important;
+  filter: blur(90px) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+  animation: amb-orb-drift var(--orb-duration, 12s) ease-in-out infinite !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   MOBILE — RESPONSIVE
+   ────────────────────────────────────────────────────────── */
+@media screen and (max-width: 768px) {
+  .gradio-container,
+  [class*="gradio-container"] {
+    padding: var(--amb-s3) !important;
+    padding-bottom: 80px !important;
+  }
+
+  button,
+  .gr-button {
+    min-height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  #txt2img_generate,
+  #img2img_generate {
+    min-height: 54px !important;
+    font-size: 16px !important;
+  }
+
+  .tab-nav {
+    padding: var(--amb-s1) var(--amb-s2) 0 !important;
+  }
+
+  .tab-nav button {
+    padding: var(--amb-s2) var(--amb-s3) !important;
+    font-size: 12px !important;
+  }
+
+  textarea {
+    font-size: 16px !important; /* prevent iOS zoom */
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    font-size: 16px !important;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   SETTINGS TAB — AMBIANCE CONTROLS
+   ────────────────────────────────────────────────────────── */
+#ambiance_settings_tab .amb-card {
+  background: var(--amb-glass-2) !important;
+  backdrop-filter: var(--amb-blur-md) !important;
+  border: 1px solid var(--amb-border-default) !important;
+  border-radius: var(--amb-r-xl) !important;
+  padding: var(--amb-s6) !important;
+  margin-bottom: var(--amb-s4) !important;
+}
+
+#ambiance_settings_tab h3 {
+  color: var(--amb-text-accent) !important;
+  margin-bottom: var(--amb-s4) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   KEYFRAME ANIMATIONS
+   ────────────────────────────────────────────────────────── */
+@keyframes amb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes amb-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes amb-gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes amb-glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(124, 58, 237, 0.45); }
+  50%       { box-shadow: 0 0 22px rgba(167, 139, 250, 0.75); }
+}
+
+@keyframes amb-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes amb-ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes amb-orb-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: var(--orb-opacity, 0.6);
+  }
+  33% {
+    transform: translate(var(--orb-x1, 30px), var(--orb-y1, -20px)) scale(1.06);
+    opacity: calc(var(--orb-opacity, 0.6) * 0.85);
+  }
+  66% {
+    transform: translate(var(--orb-x2, -20px), var(--orb-y2, 30px)) scale(0.94);
+    opacity: calc(var(--orb-opacity, 0.6) * 1.1);
+  }
+}
+
+@keyframes amb-tab-slide {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   SELECTION
+   ────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(124, 58, 237, 0.35) !important;
+  color: var(--amb-text-primary) !important;
+}
+
+/* ──────────────────────────────────────────────────────────
+   FOCUS VISIBLE (a11y)
+   ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--amb-violet-light) !important;
+  outline-offset: 2px !important;
+}

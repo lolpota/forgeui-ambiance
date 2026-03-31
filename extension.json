@@ -1,0 +1,10 @@
+{
+    "name": "ForgeUI Ambiance",
+    "version": "1.0.0",
+    "description": "Modern glassmorphism theme for ForgeUI — frosted glass surfaces, ambient gradient backgrounds, glowing scrollbars, smooth animations, and an elegant dark design system.",
+    "author": "ForgeUI Ambiance",
+    "tags": ["theme", "ui", "glassmorphism", "dark", "modern", "ambiance"],
+    "sd_version": "2.1.0",
+    "forgeui_compatible": true,
+    "a1111_compatible": true
+}
